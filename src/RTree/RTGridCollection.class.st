@@ -194,6 +194,9 @@ RTGridCollection >> itemFor: anRTEntry [
 { #category : 'private' }
 RTGridCollection >> keysFor: anItem [
 	"the indexes of the cells of the record in cells, or nil for the oversize list"
+	<llvmInlineSelf: #( cellX: cellY: ) mode: #unchecked>
+	<llvmAot>
+	<llvmAotUnroll: 4>
 	| firstColumn firstRow lastColumn lastRow count keys index |
 	firstColumn := self cellX: anItem left.
 	firstRow := self cellY: anItem top.

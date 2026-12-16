@@ -108,6 +108,10 @@ RTPackedTreeCollection >> ensureIndex [
 { #category : 'private' }
 RTPackedTreeCollection >> hilbertX: xIn y: yIn [
 	"the index of (x, y) on the Hilbert curve of order 16"
+	<llvmAot>
+	<llvmAotType: #xIn as: #SmallInteger>
+	<llvmAotType: #yIn as: #SmallInteger>
+	<llvmAotUnroll: 4>
 	| x y index side rx ry swap |
 	x := xIn.
 	y := yIn.

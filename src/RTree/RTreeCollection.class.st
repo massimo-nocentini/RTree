@@ -152,6 +152,11 @@ RTreeCollection >> hilbertOrder: aCollection [
 { #category : 'private - adding' }
 RTreeCollection >> hilbertX: xIn y: yIn order: anInteger [
 	"the index of (x, y), two integers from 0 to 2^anInteger - 1, on the Hilbert curve of that order"
+	<llvmAot>
+	<llvmAotType: #xIn as: #SmallInteger>
+	<llvmAotType: #yIn as: #SmallInteger>
+	<llvmAotType: #anInteger as: #SmallInteger>
+	<llvmAotUnroll: 4>
 	| x y last index side rx ry swap |
 	x := xIn.
 	y := yIn.
