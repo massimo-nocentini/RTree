@@ -132,6 +132,9 @@ RTNode >> computeHeight [
 { #category : 'public' }
 RTNode >> areaOf: aRectangle mergedWith: anotherRectangle [
 	"the area of aRectangle merge: anotherRectangle, without creating it"
+	<llvmAot>
+	<llvmFastMath>
+	<llvmBranchless>
 	^ ((aRectangle corner x max: anotherRectangle corner x) - (aRectangle origin x min: anotherRectangle origin x))
 		* ((aRectangle corner y max: anotherRectangle corner y) - (aRectangle origin y min: anotherRectangle origin y))
 ]
@@ -140,6 +143,9 @@ RTNode >> areaOf: aRectangle mergedWith: anotherRectangle [
 RTNode >> computeRectangle [
 	"the union of the rectangles of the children. The Rectangle is kept when it does not change:
 	a new one stored in an old node survives the next scavenge and makes it longer"
+	<llvmAot>
+	<llvmFastMath>
+	<llvmStackAlloc: #( Point Rectangle )>
 	| leftRectangle rightRectangle originX originY cornerX cornerY |
 	leftRectangle := left rectangle.
 	rightRectangle := right rectangle.
@@ -177,6 +183,9 @@ RTNode >> do: aBlock [
 RTNode >> entriesWithPoint: aPoint do: aBlock [
 	"evaluates aBlock with every entry whose rectangle holds aPoint. The rectangle is closed,
 	the entry decides about its border, see nodesWithPoint:list:"
+	<llvmAot>
+	<llvmFastMath>
+	<llvmBranchless>
 	| x y origin corner |
 	x := aPoint x.
 	y := aPoint y.
@@ -192,6 +201,9 @@ RTNode >> entriesWithPoint: aPoint do: aBlock [
 { #category : 'finding/searching' }
 RTNode >> entriesInside: aRectangle list: aCollection [
 	"adds the entries whose rectangle is inside aRectangle, borders included"
+	<llvmAot>
+	<llvmFastMath>
+	<llvmBranchless>
 	| origin corner queryOrigin queryCorner |
 	origin := rectangle origin.
 	corner := rectangle corner.
@@ -311,6 +323,11 @@ RTNode >> isTotalBalanced [
 
 { #category : 'private' }
 RTNode >> leastEnlargementChild: anRTEntry [
+	<llvmInlineSelf: #( areaOf:mergedWith: ) mode: #checked>
+	<llvmAot>
+	<llvmFastMath>
+	<llvmBranchless>
+	<llvmStackAlloc: #( Point Rectangle )>
 	| rect leftDiff rightDiff area1 area2 |
 	"TODO you can enhance the logic of this method.
 	This is called at every level of an insertion: the areas are computed without creating rectangles"
@@ -386,6 +403,9 @@ RTNode >> nodesWithPoint: aPoint list: aCollection [
 	"The rectangle is closed here (Rectangle>>containsPoint: is not): the entry decides
 	about its own border in addEntriesIn:position:, a line accepts its end points for example.
 	The coordinates are compared directly, this is the inner loop of the hit test"
+	<llvmAot>
+	<llvmFastMath>
+	<llvmBranchless>
 	| x y origin corner |
 	x := aPoint x.
 	y := aPoint y.

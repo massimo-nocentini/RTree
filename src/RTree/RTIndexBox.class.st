@@ -18,6 +18,7 @@ Class {
 
 { #category : 'accessing' }
 RTIndexBox >> area [
+	<llvmAot>
 	^ (right - left) * (bottom - top)
 ]
 
@@ -33,11 +34,15 @@ RTIndexBox >> bottom [
 
 { #category : 'testing' }
 RTIndexBox >> containsBox: aBox [
+	<llvmAot>
+	<llvmBranchless>
 	^ left <= aBox left and: [ top <= aBox top and: [ aBox right <= right and: [ aBox bottom <= bottom ] ] ]
 ]
 
 { #category : 'testing' }
 RTIndexBox >> containsRectangle: aRectangle [
+	<llvmAot>
+	<llvmBranchless>
 	| origin corner |
 	origin := aRectangle origin.
 	corner := aRectangle corner.
@@ -47,6 +52,8 @@ RTIndexBox >> containsRectangle: aRectangle [
 { #category : 'testing' }
 RTIndexBox >> containsX: x y: y [
 	"borders included"
+	<llvmAot>
+	<llvmBranchless>
 	^ left <= x and: [ x <= right and: [ top <= y and: [ y <= bottom ] ] ]
 ]
 
@@ -84,6 +91,8 @@ RTIndexBox >> maxExtent [
 
 { #category : 'operations' }
 RTIndexBox >> mergeBox: aBox [
+	<llvmAot>
+	<llvmBranchless>
 	left := left min: aBox left.
 	top := top min: aBox top.
 	right := right max: aBox right.
@@ -92,6 +101,8 @@ RTIndexBox >> mergeBox: aBox [
 
 { #category : 'operations' }
 RTIndexBox >> overlapWith: aBox [
+	<llvmAot>
+	<llvmBranchless>
 	| width height |
 	width := (right min: aBox right) - (left max: aBox left).
 	width <= 0 ifTrue: [ ^ 0 ].
@@ -131,6 +142,7 @@ RTIndexBox >> setLeft: aLeft top: aTop right: aRight bottom: aBottom [
 
 { #category : 'initialization' }
 RTIndexBox >> setRectangle: aRectangle [
+	<llvmAot>
 	| origin corner |
 	origin := aRectangle origin.
 	corner := aRectangle corner.
@@ -148,5 +160,7 @@ RTIndexBox >> top [
 { #category : 'testing' }
 RTIndexBox >> touchesLeft: aLeft top: aTop right: aRight bottom: aBottom [
 	"the closed rectangles meet"
+	<llvmAot>
+	<llvmBranchless>
 	^ left <= aRight and: [ aLeft <= right and: [ top <= aBottom and: [ aTop <= bottom ] ] ]
 ]
